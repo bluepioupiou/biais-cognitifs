@@ -1,28 +1,25 @@
-// Gestion de la page d'accueil
+// Gestion de la page catalogue
 let currentFilter = 'all';
 let searchTerm = '';
 
 // Mapping entre les numéros de quadrant et leurs identifiants
-const quadrantMapping = {
-    '1': 'trop-info',
-    '2': 'sens',
-    '3': 'action',
-    '4': 'memoire'
-};
+function getQuadrantIdFromNumber(num) {
+    for (const [key, value] of Object.entries(quadrants)) {
+        if (value.id === num) return key;
+    }
+    return null;
+}
 
-const reverseQuadrantMapping = {
-    'trop-info': '1',
-    'sens': '2',
-    'action': '3',
-    'memoire': '4'
-};
+function getQuadrantNumberFromId(id) {
+    return quadrants[id] ? quadrants[id].id : null;
+}
 
 // Vérifier si un filtre est passé dans l'URL
 function getFilterFromUrl() {
     const params = new URLSearchParams(window.location.search);
-    const quadrant = params.get('quadrant');
-    if (quadrant && quadrantMapping[quadrant]) {
-        return quadrantMapping[quadrant];
+    const quadrantNum = params.get('quadrant');
+    if (quadrantNum) {
+        return getQuadrantIdFromNumber(quadrantNum) || 'all';
     }
     return 'all';
 }
@@ -42,28 +39,43 @@ function renderBiases() {
         return;
     }
 
-    grid.innerHTML = filtered.map(bias => `
-        <a href="bias.html?id=${bias.id}" class="bias-card">
-            <h3>${bias.name}</h3>
-            <span class="category-tag">${categories[bias.category]}</span>
-            <p>${bias.shortDescription}</p>
-        </a>
-    `).join('');
+    grid.innerHTML = filtered.map(bias => {
+        const quadrant = quadrants[bias.quadrant];
+        const quadrantColor = quadrant ? quadrant.color : '#667eea';
+        const quadrantName = quadrant ? quadrant.name : categories[bias.category];
+        
+        return `
+            <a href="bias.html?id=${bias.id}" class="bias-card">
+                <h3 style="color: ${quadrantColor};">${bias.name}</h3>
+                <span class="category-tag" style="background: ${quadrantColor}20; color: ${quadrantColor}; border: 1px solid ${quadrantColor}40;">
+                    ${quadrantName}
+                </span>
+                <p>${bias.shortDescription}</p>
+            </a>
+        `;
+    }).join('');
 }
 
 // Filtres
 document.querySelectorAll('.filter-btn').forEach(btn => {
+    const category = btn.dataset.category;
+    
+    // Appliquer la couleur du quadrant au bouton
+    if (category !== 'all' && quadrants[category]) {
+        btn.style.setProperty('--filter-color', quadrants[category].color);
+    }
+    
     btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        currentFilter = btn.dataset.category;
+        currentFilter = category;
         
         // Mettre à jour l'URL
         const url = new URL(window.location);
         if (currentFilter === 'all') {
             url.searchParams.delete('quadrant');
         } else {
-            const quadrantNum = reverseQuadrantMapping[currentFilter];
+            const quadrantNum = getQuadrantNumberFromId(currentFilter);
             if (quadrantNum) {
                 url.searchParams.set('quadrant', quadrantNum);
             }
@@ -88,4 +100,6 @@ if (filterBtn) {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     filterBtn.classList.add('active');
 }
+
+// Afficher les biais
 renderBiases();

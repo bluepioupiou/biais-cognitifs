@@ -18,11 +18,21 @@
     <main class="bias-detail">
         <article id="bias-content">
             <h1 id="bias-title"></h1>
-            <div class="bias-category" id="bias-category"></div>
+            <a id="bias-category-link" href="#" class="bias-category"></a>
             
             <section class="bias-section">
                 <h2>Définition</h2>
                 <p id="bias-definition"></p>
+            </section>
+
+            <section class="bias-section" id="examples-section">
+                <h2>Exemples</h2>
+                <div id="bias-examples"></div>
+            </section>
+
+            <section class="bias-section" id="history-section">
+                <h2>Historique et recherches</h2>
+                <div id="bias-history"></div>
             </section>
 
             <section class="bias-section" id="limits-section">
@@ -35,18 +45,19 @@
                 <div id="bias-counter"></div>
             </section>
 
-            <section class="bias-section" id="examples-section">
-                <h2>Exemples</h2>
-                <div id="bias-examples"></div>
-            </section>
-
             <section class="bias-section" id="exercises-section">
                 <h2>Exercices pratiques</h2>
                 <div id="bias-exercises"></div>
             </section>
+
+            <section class="bias-section" id="references-section">
+                <h2>Références</h2>
+                <div id="bias-references"></div>
+            </section>
         </article>
     </main>
 
+    <script src="categories.js"></script>
     <script src="data.js"></script>
     <script src="bias.js"></script>
 </body>

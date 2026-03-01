@@ -366,40 +366,19 @@ function renderOrganicMap() {
     centerText.style.fill = "#667eea";
     centerText.textContent = "Biais Cognitifs";
     pointsGroup.appendChild(centerText);
-    
-    // Mettre à jour la légende
-    updateLegend(definedCount, totalCount);
-}
-
-function updateLegend(defined, total) {
-    const legend = document.getElementById("map-legend");
-    const percentage = Math.round((defined / total) * 100);
-    
-    legend.innerHTML = `
-        <div style="display: flex; align-items: center; gap: 2rem; justify-content: center; flex-wrap: wrap;">
-            <div style="display: flex; align-items: center; gap: 0.5rem;">
-                <div style="width: 24px; height: 24px; background: linear-gradient(135deg, #FF6B6B, #4ECDC4, #FFB347, #9B59B6); border-radius: 50%;"></div>
-                <span><strong>${defined}</strong> biais définis</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 0.5rem;">
-                <div style="width: 24px; height: 24px; background: #ccc; border-radius: 50%;"></div>
-                <span><strong>${total - defined}</strong> à définir</span>
-            </div>
-            <div style="padding: 0.5rem 1rem; background: #f0f0f0; border-radius: 20px;">
-                <strong>${percentage}%</strong> complété
-            </div>
-        </div>
-    `;
 }
 
 // Tooltip
 const tooltip = document.getElementById("map-tooltip");
 
 function showTooltip(bias, event) {
+    const quadrant = quadrants[bias.quadrant];
+    const color = quadrant ? quadrant.color : '#667eea';
+    
     tooltip.innerHTML = `
-        <div style="font-weight: bold; margin-bottom: 0.25rem; color: #333;">${bias.name}</div>
-        <div style="font-size: 0.85em; opacity: 0.9; color: #555;">${bias.shortDescription}</div>
-        <div style="font-size: 0.75em; margin-top: 0.5rem; opacity: 0.7; color: #667eea;">→ Cliquez pour voir la fiche</div>
+        <div style="font-weight: bold; margin-bottom: 0.5rem; color: ${color}; font-size: 1em;">${bias.name}</div>
+        <div style="font-size: 0.9em; color: #f0f0f0; line-height: 1.4;">${bias.shortDescription}</div>
+        <div style="font-size: 0.8em; margin-top: 0.75rem; color: ${color}; opacity: 0.9;">→ Cliquez pour voir la fiche</div>
     `;
     tooltip.style.display = "block";
     updateTooltipPosition(event);
@@ -407,9 +386,9 @@ function showTooltip(bias, event) {
 
 function showUndefinedTooltip(biasName, groupName, event) {
     tooltip.innerHTML = `
-        <div style="font-weight: bold; margin-bottom: 0.25rem; color: #666;">${biasName}</div>
-        <div style="font-size: 0.85em; opacity: 0.7; font-style: italic; color: #999;">Pas encore défini</div>
-        <div style="font-size: 0.75em; margin-top: 0.5rem; opacity: 0.6; color: #888;">${groupName}</div>
+        <div style="font-weight: bold; margin-bottom: 0.5rem; color: #ccc; font-size: 1em;">${biasName}</div>
+        <div style="font-size: 0.85em; font-style: italic; color: #bbb;">Pas encore défini</div>
+        <div style="font-size: 0.8em; margin-top: 0.5rem; color: #999;">${groupName}</div>
     `;
     tooltip.style.display = "block";
     updateTooltipPosition(event);

@@ -1,14 +1,15 @@
 // Structure complète du Cognitive Bias Codex
 // Basé sur le travail de Buster Benson et John Manoogian III
+// Les couleurs sont définies dans categories.js
 
 const biasesStructure = {
     "1": {
-        name: "Trop d'informations",
+        name: quadrants["trop-info"].name,
         nameEn: "Too Much Information",
-        color: "#FF6B6B", // Rouge
-        colorGroup: "#FF8E8E", // Rouge plus clair pour sous-groupes
-        colorBias: "#FFB1B1", // Rouge encore plus clair pour biais
-        description: "Nous filtrons massivement",
+        color: quadrants["trop-info"].color,
+        colorGroup: quadrants["trop-info"].colorGroup,
+        colorBias: quadrants["trop-info"].colorBias,
+        description: quadrants["trop-info"].description,
         groups: {
             "1.1": {
                 name: "On remarque ce qui est déjà en mémoire ou répété souvent",
@@ -80,12 +81,12 @@ const biasesStructure = {
         }
     },
     "2": {
-        name: "Pas assez de sens",
+        name: quadrants["sens"].name,
         nameEn: "Not Enough Meaning",
-        color: "#4ECDC4", // Turquoise/Cyan
-        colorGroup: "#6FD9D1",
-        colorBias: "#90E5DE",
-        description: "Nous construisons des histoires",
+        color: quadrants["sens"].color,
+        colorGroup: quadrants["sens"].colorGroup,
+        colorBias: quadrants["sens"].colorBias,
+        description: quadrants["sens"].description,
         groups: {
             "2.1": {
                 name: "On trouve des histoires et motifs même dans des données éparses",
@@ -183,12 +184,12 @@ const biasesStructure = {
         }
     },
     "3": {
-        name: "Besoin d'agir vite",
+        name: quadrants["action"].name,
         nameEn: "Need To Act Fast",
-        color: "#FFB347", // Orange
-        colorGroup: "#FFC670",
-        colorBias: "#FFD999",
-        description: "Nous devons décider rapidement",
+        color: quadrants["action"].color,
+        colorGroup: quadrants["action"].colorGroup,
+        colorBias: quadrants["action"].colorBias,
+        description: quadrants["action"].description,
         groups: {
             "3.1": {
                 name: "Pour agir, on doit être confiant et sentir que c'est important",
@@ -271,12 +272,12 @@ const biasesStructure = {
         }
     },
     "4": {
-        name: "Que retenir ?",
+        name: quadrants["memoire"].name,
         nameEn: "What Should We Remember?",
-        color: "#9B59B6", // Violet/Pourpre
-        colorGroup: "#B07CC6",
-        colorBias: "#C59FD6",
-        description: "Nous renforçons certains souvenirs",
+        color: quadrants["memoire"].color,
+        colorGroup: quadrants["memoire"].colorGroup,
+        colorBias: quadrants["memoire"].colorBias,
+        description: quadrants["memoire"].description,
         groups: {
             "4.1": {
                 name: "On modifie et renforce certains souvenirs après coup",
