@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue des Biais Cognitifs</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Catalogue des Biais Cognitifs</h1>
+        <p>Explorez et comprenez les biais qui influencent notre pensée</p>
+        <nav class="header-nav">
+            <a href="index.html" class="nav-link">Accueil</a>
+            <a href="map.html" class="nav-link">Cartographie</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="search-container">
+            <input type="text" id="search" placeholder="Rechercher un biais...">
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-category="all">Tous</button>
+            <button class="filter-btn" data-category="trop-info">Trop d'informations</button>
+            <button class="filter-btn" data-category="sens">Pas assez de sens</button>
+            <button class="filter-btn" data-category="action">Besoin d'agir vite</button>
+            <button class="filter-btn" data-category="memoire">Que retenir ?</button>
+        </div>
+
+        <div id="biases-grid" class="biases-grid"></div>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
